@@ -1,0 +1,156 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f3f6f9;
+  --surface: #ffffff;
+  --surface-2: #f7f9fb;
+  --line: #dde4eb;
+  --line-strong: #7f91a5;
+  --ink: #12263a;
+  --muted: #536478;
+  --nav: #102b46;
+  --nav-active: #1d4266;
+  --primary: #087eaa;
+  --primary-hover: #066a90;
+  --link: #076e95;
+  --tint: #e6f3f9;
+  --focus: #087eaa;
+  --ok: #16a085;
+  --warn: #f59e0b;
+  --danger: #dc5757;
+  --neutral: #64748b;
+  --ok-ink: #0b6b58;
+  --warn-ink: #8a5200;
+  --danger-ink: #a93636;
+  --danger-solid: #b84040;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0a1826;
+  --surface: #10243a;
+  --surface-2: #142b44;
+  --line: #25405b;
+  --line-strong: #6f88a1;
+  --ink: #e8eff6;
+  --muted: #a3b5c8;
+  --nav: #0c2036;
+  --nav-active: #1b3d5e;
+  --link: #5cc8f5;
+  --tint: #143a54;
+  --focus: #38bdf8;
+  --neutral: #94a6b9;
+  --ok-ink: #57cdb5;
+  --warn-ink: #fbbf5b;
+  --danger-ink: #f29a9a;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-nav: var(--nav);
+  --color-nav-active: var(--nav-active);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-link: var(--link);
+  --color-tint: var(--tint);
+  --color-cyan: #38bdf8;
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+  --color-neutral: var(--neutral);
+  --color-ok-ink: var(--ok-ink);
+  --color-warn-ink: var(--warn-ink);
+  --color-danger-ink: var(--danger-ink);
+  --color-danger-solid: var(--danger-solid);
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.45;
+    font-feature-settings: 'cv05', 'cv08';
+  }
+  button:not(:disabled),
+  [role='button'],
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--focus) 30%, transparent);
+  }
+  mark {
+    background: color-mix(in srgb, var(--warn) 32%, transparent);
+    color: inherit;
+  }
+}
+
+@layer components {
+  .control {
+    @apply h-9 w-full min-w-0 rounded-md border border-line-strong bg-surface px-2.5 text-sm text-ink placeholder:text-muted disabled:opacity-60;
+  }
+  textarea.control {
+    @apply h-auto py-2;
+  }
+  .table-compact {
+    @apply w-full border-collapse text-left text-[13px];
+  }
+  .table-compact th {
+    @apply h-9 border-b px-3 font-medium whitespace-nowrap text-muted;
+  }
+  .table-compact td {
+    @apply h-11 border-b px-3 py-1.5;
+  }
+  .table-compact :is(th, td):first-child {
+    @apply pl-4;
+  }
+  .table-compact :is(th, td):last-child {
+    @apply pr-4;
+  }
+  .table-compact tbody tr:last-child td {
+    @apply border-b-0;
+  }
+  .table-compact tbody tr {
+    @apply hover:bg-surface-2;
+  }
+}
+
+dialog::backdrop {
+  background: rgb(6 18 30 / 0.55);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    animation: rise 0.14s ease-out;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+}
+
+@media print {
+  [data-shell] {
+    display: none !important;
+  }
+}
