@@ -1,0 +1,7 @@
+node_modules
+dist
+coverage
+# Disalin dari node_modules oleh scripts/copy-assets.mjs
+public/vendor
+*.local
+.DS_Store
