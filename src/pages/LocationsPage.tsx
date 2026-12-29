@@ -64,7 +64,7 @@ export function LocationsPage() {
                   <th>Arsip</th>
                   <th className="hidden md:table-cell">Peminjam</th>
                   <th>Batas kembali</th>
-                  {editable && <th />}
+                  {editable && <th><span className="sr-only">Tindakan</span></th>}
                 </tr>
               </thead>
               <tbody>

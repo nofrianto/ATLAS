@@ -142,7 +142,7 @@ export function AuditPage() {
                         {e.targetId}
                       </Link>
                     ) : (
-                      e.targetId
+                      e.targetType === 'pengguna' ? 'Akun pengguna' : e.targetId
                     )}
                   </td>
                 </tr>

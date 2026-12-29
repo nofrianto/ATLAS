@@ -14,11 +14,16 @@ export function useRetention(): (record: ArchiveRecord) => RetentionStatus {
 export function RecordLink({ record, sub }: { record: ArchiveRecord; sub?: ReactNode }) {
   return (
     <div className="min-w-0">
-      <div className="flex min-w-0 items-center gap-2">
-        <Link to={`/arsip/${record.id}`} className="truncate font-medium text-ink hover:text-link hover:underline">
+      {/* Di layar sempit judul boleh dua baris dan penanda turun ke bawahnya. */}
+      <div className="min-w-0 lg:flex lg:items-center lg:gap-2">
+        <Link to={`/arsip/${record.id}`} className="line-clamp-2 font-medium text-ink hover:text-link hover:underline lg:block lg:truncate">
           {record.title}
         </Link>
-        {record.sample && <SampleTag />}
+        {record.sample && (
+          <span className="my-0.5 block shrink-0 lg:my-0">
+            <SampleTag />
+          </span>
+        )}
       </div>
       <p className="truncate text-xs text-muted tabular-nums">{sub ?? record.id}</p>
     </div>

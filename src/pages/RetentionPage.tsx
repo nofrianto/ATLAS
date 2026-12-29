@@ -97,7 +97,7 @@ export function RetentionPage() {
                     <th className="hidden lg:table-cell">Klasifikasi</th>
                     <th className="hidden sm:table-cell">Jatuh tempo</th>
                     <th className="hidden md:table-cell">Langkah berikutnya</th>
-                    <th />
+                    <th><span className="sr-only">Tindakan</span></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -139,7 +139,7 @@ export function RetentionPage() {
                   <th>Arsip</th>
                   <th className="hidden lg:table-cell">Pengusul</th>
                   <th className="hidden sm:table-cell">Status</th>
-                  <th />
+                  <th><span className="sr-only">Tindakan</span></th>
                 </tr>
               </thead>
               <tbody>
@@ -238,7 +238,7 @@ export function RetentionPage() {
                   <th className="text-right">Aktif</th>
                   <th className="text-right">Inaktif</th>
                   <th>Nasib akhir</th>
-                  {can('retensi.jadwal') && <th />}
+                  {can('retensi.jadwal') && <th><span className="sr-only">Tindakan</span></th>}
                 </tr>
               </thead>
               <tbody>

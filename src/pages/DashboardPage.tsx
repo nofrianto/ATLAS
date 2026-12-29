@@ -71,14 +71,16 @@ export function DashboardPage() {
         }
       />
 
-      <dl className="mb-5 grid grid-cols-2 gap-px overflow-hidden rounded-lg border bg-line sm:grid-cols-3 xl:grid-cols-6">
+      <ul className="mb-5 grid grid-cols-2 gap-px overflow-hidden rounded-lg border bg-line sm:grid-cols-3 xl:grid-cols-6">
         {stats.map(([label, value, to]) => (
-          <Link key={label} to={to} className="bg-surface px-4 py-3.5 outline-offset-[-3px] hover:bg-surface-2">
-            <dt className="text-[13px] text-muted">{label}</dt>
-            <dd className="mt-0.5 text-2xl font-semibold tracking-tight tabular-nums">{formatNumber(value)}</dd>
-          </Link>
+          <li key={label} className="bg-surface">
+            <Link to={to} className="block h-full px-4 py-3.5 outline-offset-[-3px] hover:bg-surface-2">
+              <span className="block text-[13px] text-muted">{label}</span>
+              <span className="mt-0.5 block text-2xl font-semibold tracking-tight tabular-nums">{formatNumber(value)}</span>
+            </Link>
+          </li>
         ))}
-      </dl>
+      </ul>
 
       <div className="grid gap-5 xl:grid-cols-3">
         <Panel title="Perlu tindakan" flush className="xl:col-span-2">

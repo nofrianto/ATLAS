@@ -43,21 +43,21 @@ export function AccessPage() {
                 <th>Nama</th>
                 <th>Peran</th>
                 <th className="hidden sm:table-cell">Unit kerja</th>
-                {editable && <th />}
+                {editable && <th><span className="sr-only">Tindakan</span></th>}
               </tr>
             </thead>
             <tbody>
               {users.map((u) => (
                 <tr key={u.id}>
                   <td className="w-full">
-                    <span className="flex items-center gap-2 font-medium">
+                    <span className="flex flex-wrap items-center gap-x-2 gap-y-1 font-medium">
                       {u.name} {u.id === user.id && <Tag>Sedang dipakai</Tag>}
                     </span>
                   </td>
                   <td className="sm:whitespace-nowrap">{ROLE_LABEL[u.role]}</td>
                   <td className="hidden whitespace-nowrap sm:table-cell">{u.unit}</td>
                   {editable && (
-                    <td className="whitespace-nowrap">
+                    <td className="whitespace-nowrap max-sm:px-1">
                       <IconButton icon={Pencil} label={`Ubah ${u.name}`} onClick={() => setEditing(u)} />
                       <IconButton icon={Trash2} label={`Hapus ${u.name}`} disabled={u.id === user.id} onClick={() => setDeleting(u)} />
                     </td>
